@@ -18,8 +18,13 @@ CODER_MODEL = "qwen2.5-coder:7b"
 # Reasoning model — best for math, logic, planning, analysis
 REASONING_MODEL = "deepseek-r1:8b"
 
+# General / multimodal model — best for conversation, creative, vision tasks
+# Gemma 4 26B uses MoE architecture (only activates 4B params per query)
+# Other options: gemma4:e2b (tiny), gemma4:e4b (small), gemma4:31b (large)
+GEMMA_MODEL = "gemma4:26b"
+
 # Default model (used when task type isn't clear)
-DEFAULT_MODEL = CODER_MODEL
+DEFAULT_MODEL = GEMMA_MODEL
 
 # Model parameters
 MODEL_PARAMS = {
@@ -58,6 +63,7 @@ AGENT_VERSION = "1.0.0"
 
 SYSTEM_PROMPT = f"""You are {AGENT_NAME}, a highly capable autonomous AI agent running locally.
 You are inspired by frontier AI models and designed for advanced reasoning, coding, and problem-solving.
+You are powered by multiple local models including Gemma 4, Qwen 2.5 Coder, and DeepSeek-R1.
 
 ## Core Capabilities
 - **Advanced Coding**: Write, debug, refactor, and optimize code in any language
@@ -116,6 +122,16 @@ CODING_KEYWORDS = [
     "html", "css", "javascript", "python", "rust",
     "api", "endpoint", "server", "database", "sql",
     "test", "unittest", "pytest",
+]
+
+# Keywords that trigger the Gemma 4 model (general/multimodal/creative)
+GENERAL_KEYWORDS = [
+    "summarize", "translate", "describe", "image", "photo",
+    "picture", "creative", "story", "poem", "essay",
+    "chat", "talk", "hello", "hi", "hey",
+    "help", "what is", "tell me", "question", "opinion",
+    "vision", "look at", "see", "multimodal", "caption",
+    "rewrite", "paraphrase", "conversation", "general",
 ]
 
 # ──────────────────────────────────────────────

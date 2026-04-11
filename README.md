@@ -10,7 +10,7 @@
 
 | Feature | Description |
 |:---|:---|
-| 🧠 **Multi-Model Brain** | Auto-routes coding tasks → `qwen2.5-coder`, reasoning → `deepseek-r1` |
+| 🧠 **Multi-Model Brain** | Auto-routes coding → `qwen2.5-coder`, reasoning → `deepseek-r1`, general/multimodal → `gemma4` |
 | 🔧 **7 Built-in Tools** | Execute code, read/write files, shell commands, search, code analysis |
 | 🔄 **ReAct Loop** | Reasons → Acts → Observes → Iterates (autonomous agent pattern) |
 | ⚡ **Streaming** | Real-time token-by-token output in both CLI and web |
@@ -27,7 +27,7 @@ chmod +x setup.sh
 ./setup.sh
 ```
 
-This installs [Ollama](https://ollama.com), downloads the AI models (~9GB total), and sets up the Python environment.
+This installs [Ollama](https://ollama.com), downloads the AI models (~25GB total), and sets up the Python environment.
 
 ### 2. Activate the environment
 ```bash
@@ -51,8 +51,9 @@ python server.py
 
 ```
 You → [CLI / Web UI] → [Mythos Agent (ReAct Loop)]
-                              ↓                ↓
-                    [qwen2.5-coder:7b]  [deepseek-r1:8b]
+                              ↓          ↓          ↓
+                    [qwen2.5-coder]  [deepseek-r1]  [gemma4:26b]
+                         coding       reasoning     general/vision
                               ↓
                     [Tools: Code Exec, Files, Shell, Search]
 ```
@@ -77,8 +78,8 @@ You → [CLI / Web UI] → [Mythos Agent (ReAct Loop)]
 
 - **macOS** or **Linux**
 - **Python 3.9+**
-- **8GB+ RAM** (for 7B/8B models)
-- ~9GB disk space for models
+- **16GB+ RAM** recommended (for gemma4:26b MoE — uses ~16GB; smaller models need 8GB+)
+- ~25GB disk space for all models
 
 ## 📝 CLI Commands
 

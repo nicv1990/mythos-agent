@@ -79,6 +79,9 @@ ollama pull qwen2.5-coder:7b
 echo -e "  ${CYAN}📥 Pulling deepseek-r1:8b (reasoning model)...${NC}"
 ollama pull deepseek-r1:8b
 
+echo -e "  ${CYAN}📥 Pulling gemma4:26b (general/multimodal model — MoE, ~16GB)...${NC}"
+ollama pull gemma4:26b
+
 echo -e "  ${GREEN}✅ Models downloaded${NC}"
 
 # ──────────────── Step 4: Python Virtual Environment ────────────────

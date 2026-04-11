@@ -13,9 +13,9 @@ import time
 import requests
 from typing import Optional, Generator
 from config import (
-    OLLAMA_BASE_URL, CODER_MODEL, REASONING_MODEL, DEFAULT_MODEL,
+    OLLAMA_BASE_URL, CODER_MODEL, REASONING_MODEL, GEMMA_MODEL, DEFAULT_MODEL,
     MODEL_PARAMS, SYSTEM_PROMPT, AGENT_NAME, AGENT_VERSION,
-    REASONING_KEYWORDS, CODING_KEYWORDS, AUTO_RUN,
+    REASONING_KEYWORDS, CODING_KEYWORDS, GENERAL_KEYWORDS, AUTO_RUN,
 )
 from tools import TOOL_REGISTRY
 
@@ -46,16 +46,25 @@ class MythosAgent:
         Intelligently route to the best model based on the user's message.
         Coding tasks → qwen2.5-coder
         Reasoning tasks → deepseek-r1
+        General/multimodal/creative tasks → gemma4
         """
         message_lower = user_message.lower()
         
         coding_score = sum(1 for kw in CODING_KEYWORDS if kw in message_lower)
         reasoning_score = sum(1 for kw in REASONING_KEYWORDS if kw in message_lower)
+        general_score = sum(1 for kw in GENERAL_KEYWORDS if kw in message_lower)
         
-        if coding_score > reasoning_score:
-            self.current_model = CODER_MODEL
-        elif reasoning_score > coding_score:
-            self.current_model = REASONING_MODEL
+        scores = {
+            CODER_MODEL: coding_score,
+            REASONING_MODEL: reasoning_score,
+            GEMMA_MODEL: general_score,
+        }
+        
+        best_model = max(scores, key=scores.get)
+        best_score = scores[best_model]
+        
+        if best_score > 0:
+            self.current_model = best_model
         else:
             self.current_model = DEFAULT_MODEL
             

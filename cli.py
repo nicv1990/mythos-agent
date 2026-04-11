@@ -79,6 +79,7 @@ def print_help():
 - Just type naturally — the agent will route to the best model automatically
 - Coding questions → **qwen2.5-coder**
 - Reasoning/planning → **deepseek-r1**
+- General/creative/multimodal → **gemma4**
 - The agent can execute code, read/write files, and run shell commands
 """
     console.print(Markdown(help_text))
