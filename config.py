@@ -24,7 +24,7 @@ REASONING_MODEL = "deepseek-r1:8b"
 GEMMA_MODEL = "gemma4:26b"
 
 # Default model (used when task type isn't clear)
-DEFAULT_MODEL = GEMMA_MODEL
+DEFAULT_MODEL = CODER_MODEL
 
 # Model parameters
 MODEL_PARAMS = {

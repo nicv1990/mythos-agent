@@ -64,9 +64,18 @@ class MythosAgent:
         best_score = scores[best_model]
         
         if best_score > 0:
-            self.current_model = best_model
+            selected = best_model
         else:
-            self.current_model = DEFAULT_MODEL
+            selected = DEFAULT_MODEL
+
+        available_models = self.get_available_models()
+        if available_models and selected not in available_models:
+            if DEFAULT_MODEL in available_models:
+                selected = DEFAULT_MODEL
+            else:
+                selected = available_models[0]
+
+        self.current_model = selected
             
         return self.current_model
     
